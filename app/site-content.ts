@@ -92,15 +92,6 @@ export const COMMITMENTS: Item[] = [
   { icon: Award, title: 'Partnership for the long term', text: 'Naira pricing, guided onboarding and a support team who stay with you after go-live.' },
 ];
 
-export type Job = { id: string; title: string; team: string; location: string; type: string; summary: string; requirements: string[] };
-export const JOBS: Job[] = [
-  { id: 'se-backend', title: 'Senior Software Engineer, Core Ledger', team: 'Engineering', location: 'Lagos / Hybrid', type: 'Full-time', summary: 'Own the posting engine, reversals and ledger integrity that thousands of daily transactions depend on.', requirements: ['5+ years building transactional systems', 'Strong SQL and TypeScript', 'Experience with financial ledgers or payments is a plus'] },
-  { id: 'fe-engineer', title: 'Frontend Engineer', team: 'Engineering', location: 'Lagos / Remote (Nigeria)', type: 'Full-time', summary: 'Build fast, accessible screens for tellers, credit officers and customers.', requirements: ['3+ years with React and TypeScript', 'An eye for clean, usable interfaces', 'Comfort with data-heavy tables and forms'] },
-  { id: 'implementation', title: 'Implementation Consultant', team: 'Customer Success', location: 'Lagos, Abuja or Port Harcourt', type: 'Full-time', summary: 'Lead customer go-lives: configuration, data migration, training and parallel runs.', requirements: ['Banking or lending operations experience', 'Good understanding of Nigerian regulatory requirements', 'Excellent communication and training skills'] },
-  { id: 'sales-exec', title: 'Enterprise Sales Executive', team: 'Sales', location: 'Lagos / Field', type: 'Full-time', summary: 'Win microfinance bank, cooperative and lender customers across Nigeria.', requirements: ['Track record selling software to financial institutions', 'Relationships with MFB executives', 'Consultative, numbers-driven approach'] },
-  { id: 'compliance', title: 'Information Security & Compliance Analyst', team: 'Risk', location: 'Lagos', type: 'Full-time', summary: 'Run our integrated management system, audits and data-protection programme.', requirements: ['Experience with ISO 27001 or similar frameworks', 'Knowledge of the NDPA 2023', 'Attention to detail and documentation'] },
-];
-
 export const PERKS = ['Competitive salary and annual bonus', 'HMO for you and your family', 'Pension and learning budget', 'Hybrid working and modern equipment', 'Meaningful work powering financial inclusion'];
 
 // Headline numbers for the home page (from the core banking website export).

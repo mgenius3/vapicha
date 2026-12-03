@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Sparkles } from 'lucide-react';
 import { SiteShell, PageHero, SectionHeading } from '../site-shell';
-import { COMPANY, JOBS, PERKS, VALUES } from '../site-content';
+import { COMPANY, PERKS, VALUES } from '../site-content';
 import Roles from './roles';
 
 export const metadata: Metadata = { title: 'Careers — VaPicha', description: 'Join the team building lending and banking software for Nigerian financial institutions.' };
@@ -19,7 +19,6 @@ export default function CareersPage() {
   </div></section>
 
   <section className="page-section alt" id="roles"><div className="container">
-   <SectionHeading eyebrow="OPEN ROLES" title={`${JOBS.length} positions open.`}/>
    <Roles/>
    <p className="page-note">Don’t see your role? Send a speculative application to <a href={'mailto:'+COMPANY.email}>{COMPANY.email}</a>. VaPicha is an equal-opportunity employer.</p>
   </div></section>
