@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Careers — VaPicha', description: '
 
 export default function CareersPage() {
  return <SiteShell>
-  <PageHero eyebrow="CAREERS" title="Build the infrastructure" accent="of Nigerian lending." text="Join engineers, lenders and implementers who care about getting money and data exactly right — and making financial services work for everyone."/>
+  <PageHero eyebrow="CAREERS" title="Become part of a team dedicated to revolutionizing" accent="the foundations of the banking industry." text="Join engineers, lenders and implementers who care about getting money and data exactly right — and making financial services work for everyone."/>
 
   <section className="page-section"><div className="container about-grid">
    <div className="page-copy"><SectionHeading eyebrow="LIFE AT VAPICHA" title="Serious work," accent="done by people who enjoy it."/>
