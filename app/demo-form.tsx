@@ -2,26 +2,26 @@
 import { useState, type FormEvent } from 'react';
 import { Mail } from 'lucide-react';
 
-// FormSubmit relays the submission by email, so no server is needed.
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/hello@vapicha.africa';
-const CC_EMAILS = 'info@ivillagetech.com';
+// Website leads go to the core banking API, which stores them for the business team.
+const LEAD_ENDPOINT = 'https://core-banking-api.vapicha.com/api/website/submitWebsiteLead';
 
-/** Sends a form's fields to the business inbox. Throws with a readable message on failure. */
-export async function sendToBusiness(form: HTMLFormElement, subject: string) {
- const { website, ...fields } = Object.fromEntries(new FormData(form));
- const response = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...fields, _cc: CC_EMAILS, _replyto: fields.email, _subject: subject, _template: 'table', _captcha: 'false', _honey: website }) });
- const result = await response.json();
- if (!response.ok || String(result.success) !== 'true') throw new Error(result.message || 'Your request could not be sent. Please try again.');
+/** Sends the demo/contact form to the core banking API. Throws with a readable message on failure. */
+export async function submitWebsiteLead(form: HTMLFormElement) {
+ const field = (name: string) => String(new FormData(form).get(name) ?? '').trim();
+ if (field('website')) throw new Error('Your request could not be sent.');
+ const response = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: field('name'), email: field('email'), institution: field('institution'), institutionType: field('type'), message: field('message'), privacyAccepted: true }) });
+ const result = await response.json().catch(() => null);
+ if (!response.ok) throw new Error((result && (result.message || result.error)) || 'Your request could not be sent. Please try again.');
 }
 
-export function useSend(subject: string) {
+export function useSend() {
  const [state, setState] = useState<'idle'|'sending'|'sent'|'error'>('idle');
  const [error, setError] = useState('');
  async function submit(event: FormEvent<HTMLFormElement>) {
   event.preventDefault();
   const form = event.currentTarget;
   setState('sending');
-  try { await sendToBusiness(form, subject); setState('sent'); form.reset(); }
+  try { await submitWebsiteLead(form); setState('sent'); form.reset(); }
   catch (err) { setState('error'); setError(err instanceof Error ? err.message : 'Your request could not be sent. Please try again.'); }
  }
  return { state, error, submit };
@@ -35,8 +35,8 @@ export function FormStatus({ state, error, sent }: { state: string; error: strin
  return null;
 }
 
-export default function DemoForm({ subject = 'VaPicha demo request', submitLabel = 'Send demo request' }: { subject?: string; submitLabel?: string }) {
- const { state, error, submit } = useSend(subject);
+export default function DemoForm({ submitLabel = 'Send demo request' }: { submitLabel?: string }) {
+ const { state, error, submit } = useSend();
  return <form onSubmit={submit}>
  <div className="form-grid">
  <label>Your name<input name="name" autoComplete="name" placeholder="Your full name" required maxLength={150}/></label>
