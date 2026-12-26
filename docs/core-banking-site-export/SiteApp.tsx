@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import SiteLayout from './SiteLayout'
 import SiteHome from './SiteHome'
 import SiteSolutions from './SiteSolutions'
+import SiteProducts from './SiteProducts'
 import SiteProduct from './SiteProduct'
 import SiteAbout from './SiteAbout'
 import SiteCareers from './SiteCareers'
@@ -15,6 +16,7 @@ export default function SiteApp() {
       <Routes>
         <Route index element={<SiteHome />} />
         <Route path="solutions" element={<SiteSolutions />} />
+        <Route path="products" element={<SiteProducts />} />
         <Route path="product" element={<SiteProduct />} />
         <Route path="about" element={<SiteAbout />} />
         <Route path="careers" element={<SiteCareers />} />

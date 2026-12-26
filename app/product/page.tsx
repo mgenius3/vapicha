@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Check } from 'lucide-react';
-import { SiteShell, PageHero, SectionHeading, CtaBand, Eyebrow } from '../site-shell';
+import { SiteShell, PageHero, SectionHeading, CtaBand, Eyebrow, ModuleTag } from '../site-shell';
 import { FEATURES, SECURITY } from '../site-content';
 import { Screen } from '../screens';
 
@@ -12,7 +12,7 @@ export default function ProductPage() {
   <nav className="product-subnav" aria-label="Product sections"><div className="container">{FEATURES.map(f=><a key={f.id} href={'#'+f.id}>{f.eyebrow}</a>)}</div></nav>
 
   {FEATURES.map((f,i)=><section key={f.id} id={f.id} className={'page-section feature-row'+(i%2?' alt flip':'')}><div className="container feature-grid">
-   <div className="feature-copy"><Eyebrow>{f.eyebrow.toUpperCase()}</Eyebrow><h2>{f.title}</h2><p>{f.text}</p><ul className="page-checks">{f.points.map(p=><li key={p}><Check size={15}/>{p}</li>)}</ul></div>
+   <div className="feature-copy"><Eyebrow>{f.eyebrow.toUpperCase()}{f.soon&&<ModuleTag tag="Soon"/>}</Eyebrow><h2>{f.title}</h2><p>{f.text}</p><ul className="page-checks">{f.points.map(p=><li key={p}><Check size={15}/>{p}</li>)}</ul></div>
    <figure className="feature-shot"><Screen name={f.shot}/></figure>
   </div></section>)}
 

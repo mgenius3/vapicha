@@ -7,20 +7,22 @@ import { ArrowUpRight, Menu, X, Linkedin, Instagram } from 'lucide-react';
 import ThemeToggle from './theme-toggle';
 import Maintenance from './maintenance';
 import { COMPANY } from './site-content';
+import type { Module } from './catalog';
 
 export const MAINTENANCE = process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true';
 
 const NAV = [
  { href: '/', label: 'Home' },
  { href: '/solutions', label: 'Solutions' },
- { href: '/product', label: 'Product' },
+ { href: '/products', label: 'Products' },
+ { href: '/product', label: 'Product tour' },
  { href: '/about', label: 'About us' },
  { href: '/careers', label: 'Careers' },
  { href: '/contact', label: 'Contact' },
 ];
 
 const FOOTER = [
- { title: 'THE PLATFORM', links: [['/#platform', 'What we do'], ['/solutions', 'Solutions'], ['/product', 'Product tour'], ['/pricing', 'Our plans'], ['/#security', 'Security & compliance']] },
+ { title: 'THE PLATFORM', links: [['/#platform', 'What we do'], ['/solutions', 'Solutions'], ['/products', 'Products & services'], ['/product', 'Product tour'], ['/pricing', 'Our plans'], ['/#security', 'Security & compliance']] },
  { title: 'COMPANY', links: [['/about', 'About us'], ['/careers', 'Careers'], ['/contact', 'Contact'], ['/pricing#faqs', 'FAQs']] },
  { title: 'LEGAL', links: [['/legal/privacy', 'Privacy policy'], ['/legal/cookies', 'Cookie policy'], ['/legal/ims', 'IMS policy']] },
 ];
@@ -53,6 +55,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
 }
 
 export function Eyebrow({ children }: { children: ReactNode }) { return <div className="eyebrow"><span/>{children}</div>; }
+
+/** Small label for catalogue modules: New, Popular or Coming soon. */
+export function ModuleTag({ tag }: { tag?: Module['tag'] }) { return tag ? <span className={'module-tag '+tag.toLowerCase()}>{tag==='Soon'?'Coming soon':tag}</span> : null; }
 
 export function PageHero({ eyebrow, title, accent, text, children }: { eyebrow: string; title: string; accent?: string; text: string; children?: ReactNode }) {
  return <section className="page-hero"><div className="container"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}{accent&&<><br/><span>{accent}</span></>}</h1><p>{text}</p>{children}</div></section>;

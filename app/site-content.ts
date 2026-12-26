@@ -3,8 +3,9 @@
 import {
   ShieldCheck, Cloud, Landmark, Zap, BarChart3, Users, Smartphone, Receipt, Building2, Scale, Wallet,
   BadgeCheck, Layers, Lock, Handshake, Lightbulb, HeartHandshake, Target, KeyRound, Mail, Plug, FileCheck2,
-  Repeat, LifeBuoy, Award, type LucideIcon,
+  Repeat, LifeBuoy, Award, MessagesSquare, type LucideIcon,
 } from 'lucide-react';
+import { LIVE_COUNT } from './catalog';
 
 export const COMPANY = {
   name: 'VaPicha',
@@ -30,12 +31,13 @@ export type Solution = { id: string; icon: LucideIcon; title: string; summary: s
 export const SOLUTIONS: Solution[] = [
   { id: 'core', icon: Landmark, title: 'Core Banking & Accounts', summary: 'Customers, KYC/BVN, current and savings accounts, products, charges and a real-time ledger.', points: ['Individual, group and corporate customers', 'Configurable account products, fees, interest and penalties', 'NUBAN account numbers and KYC tier limits', 'Statements and transaction receipts with verification codes'] },
   { id: 'operations', icon: Building2, title: 'Branch Operations', summary: 'Teller tills and vaults, cash postings, transfers, reversals and disciplined business-day control.', points: ['Till and vault management with balancing', 'Deposits, withdrawals, intra- and inter-bank transfers', 'Maker-checker reversals and backdating', 'End-of-day, end-of-week and year-end closure'] },
-  { id: 'lending', icon: BadgeCheck, title: 'Lending', summary: 'Loan origination to repayment and provisioning — for individual, group and wholesale on-lending.', points: ['Loan products, schedules, restructuring and write-off', 'Group lending including Adashe, Esusu and Ajo', 'Loan classification and provisioning reports', 'Multi-loan recovery, overdrafts and fixed deposits'] },
-  { id: 'digital', icon: Smartphone, title: 'Digital Channels', summary: 'Internet banking, mobile apps, USSD, agency banking and cards for your customers.', points: ['Personal and corporate internet banking with 2FA', 'Corporate initiator/authoriser workflows', 'POS and agency banking', 'Card management and third-party integrations'] },
+  { id: 'lending', icon: BadgeCheck, title: 'Lending', summary: 'Loan origination to repayment and provisioning — for individual, group and wholesale on-lending.', points: ['Loan products, schedules, restructuring and write-off', 'Group lending including Adashe, Esusu and Ajo', 'Loan classification and provisioning reports', 'Step-by-step approvals and staff task checklists', 'Multi-loan recovery, overdrafts and fixed deposits'] },
+  { id: 'digital', icon: Smartphone, title: 'Digital Channels', summary: 'Internet banking, a mobile app, USSD, agency banking and cards for your customers.', points: ['Mobile app with balances, transfers, bills and digital loans', 'Personal and corporate internet banking with 2FA', 'Corporate initiator/authoriser workflows', 'POS and agency banking', 'Card management and third-party integrations'] },
   { id: 'payments', icon: Receipt, title: 'Bills & Payments', summary: 'Airtime, data, electricity, cable TV and other bills across branch, agent and online channels.', points: ['Bills payment through leading Nigerian billers', 'Inward and outward interbank transfers', 'Automatic refunds when a payment fails', 'Tokens and PINs printed on receipts'] },
-  { id: 'risk', icon: Lock, title: 'Risk, Compliance & Reporting', summary: 'AML transaction monitoring, regulatory returns, reconciliation and a complete audit trail.', points: ['Rule-based AML monitoring and alerts', 'Regulatory returns and prudential ratios', 'Financial, credit and operational reports', 'Reconciliation system'] },
+  { id: 'engagement', icon: MessagesSquare, title: 'Customer Engagement', summary: 'Reach and serve customers on the channels they already use, in the language they prefer.', points: ['Email and in-app messages to one customer or a whole segment', 'Customer tickets and internal staff chat', 'SME marketplace with merchant storefronts', 'English, Yoruba, Hausa and Igbo', 'Coming soon: AI support agent and WhatsApp Banking'] },
+  { id: 'risk', icon: Lock, title: 'Risk, Compliance & Reporting', summary: 'AML transaction monitoring, regulatory returns, reconciliation and a complete audit trail.', points: ['Rule-based AML monitoring and alerts', 'Regulatory returns and prudential ratios', 'Seven statutory reports, each downloadable as CSV', 'Automatic matching of external statements to your ledger', 'Flexible report builder for custom extracts'] },
   { id: 'people', icon: Users, title: 'HR & Payroll', summary: 'The employee lifecycle on the same platform that controls staff roles and permissions.', points: ['Employees, organisation, grades and leave', 'Payroll with PAYE, pension and NHF', 'Appraisals, training and recruitment', 'Exits and clearance'] },
-  { id: 'analytics', icon: BarChart3, title: 'Analytics & Automation', summary: 'Scheduled jobs, standing orders, alerts and dashboards that keep operations running.', points: ['Interest accrual, dormancy and fee jobs', 'Standing orders and alert rules', 'Branch and management dashboards', 'Data upload and migration tools'] },
+  { id: 'analytics', icon: BarChart3, title: 'Analytics & Automation', summary: 'Scheduled jobs, standing orders, alerts and dashboards that keep operations running.', points: ['Interest accrual, dormancy and fee jobs', 'Standing orders and alert rules', 'Branch and management dashboards', 'Daily takings, depreciation and shareholder register', 'Data upload and migration tools'] },
 ];
 
 export const SEGMENTS = [
@@ -52,14 +54,16 @@ export const IMPLEMENTATION: Item[] = [
   { icon: LifeBuoy, title: 'Go live & grow', text: 'Switch over with on-site, email, call and WhatsApp support, then add modules and branches as you grow.' },
 ];
 
-export type Feature = { id: string; eyebrow: string; title: string; text: string; points: string[]; shot: 'dashboard' | 'teller' | 'loans' | 'web' | 'bills' | 'reports' | 'hr' };
+export type Feature = { id: string; eyebrow: string; title: string; text: string; points: string[]; shot: 'dashboard' | 'teller' | 'loans' | 'mobile' | 'assistant' | 'web' | 'bills' | 'reports' | 'hr'; soon?: boolean };
 export const FEATURES: Feature[] = [
   { id: 'dashboard', eyebrow: 'Command centre', title: 'See the whole institution at a glance', text: 'Deposits, loan book, inflows and outflows, branch performance and recent postings, all from the same ledger your accountants use.', points: ['Operations and management dashboards', 'Branch, product and officer views', 'Transaction monitoring with AML alerts'], shot: 'dashboard' },
   { id: 'teller', eyebrow: 'Branch operations', title: 'Fast, controlled counter service', text: 'Tellers find customers in seconds, see balances and KYC limits, and post deposits, withdrawals and transfers — each confirmed with a second factor.', points: ['Tills and vault with balancing and end-of-day checks', 'Maker-checker reversals', 'Printable receipts with verification codes'], shot: 'teller' },
-  { id: 'lending', eyebrow: 'Lending', title: 'From application to provisioning', text: 'Book loans from configurable products, track repayment schedules and days past due, and keep the portfolio classified for reporting.', points: ['Restructuring, moratorium and write-off', 'Individual and group loans', 'Multi-loan recovery'], shot: 'loans' },
+  { id: 'lending', eyebrow: 'Lending', title: 'From application to provisioning', text: 'Book loans from configurable products, track repayment schedules and days past due, and keep the portfolio classified for reporting.', points: ['Step-by-step credit approvals', 'Restructuring, moratorium and write-off', 'Individual and group loans', 'Multi-loan recovery'], shot: 'loans' },
+  { id: 'mobile', eyebrow: 'Mobile app', title: 'Your institution in every customer’s pocket', text: 'A phone-first app for balances, transfers, bills and statements, on the same ledger, limits and two-factor authentication as the branch. Customers can apply for a loan and repay it there too.', points: ['Home, transfer, pay and more, one tap away', 'Digital loans with limits by KYC tier', 'Transfers and repayments confirmed with 2FA'], shot: 'mobile' },
+  { id: 'assistant', eyebrow: 'AI support', title: 'An assistant that knows your institution', text: 'We’re building an assistant for your customers and staff. It will verify a customer before discussing their account, then answer from live balances and transactions.', points: ['Verifies the customer before any account answer', 'Your own name, icon and welcome message', 'Conversations your team can review and take over'], shot: 'assistant', soon: true },
   { id: 'digital', eyebrow: 'Internet banking', title: 'Personal and corporate online banking', text: 'Customers check balances, download statements, transfer to any Nigerian bank and pay bills. Companies get initiator and authoriser roles.', points: ['Two-factor authentication on payments', 'Saved beneficiaries and daily limits', 'Receipts for every transaction'], shot: 'web' },
   { id: 'bills', eyebrow: 'Bills & payments', title: 'Bills payment on every channel', text: 'Airtime, data, electricity and cable TV — at the branch, through agents and online. Checked with the biller first, refunded automatically if it fails.', points: ['Leading Nigerian billers', 'Electricity tokens and PINs on the receipt', 'Automatic refunds'], shot: 'bills' },
-  { id: 'reporting', eyebrow: 'Compliance', title: 'Reporting from live data', text: 'Regulatory returns, prudential ratios, financial statements and operational reports come straight from the ledger — no spreadsheets, no re-keying.', points: ['Financial, credit and operational reports', 'A complete audit trail of every action', 'End-of-day, week and year closure controls'], shot: 'reports' },
+  { id: 'reporting', eyebrow: 'Compliance', title: 'Reporting from live data', text: 'Regulatory returns, prudential ratios, financial statements and the statutory pack — KYC, AML, ICAD, NDIC, PEP and credit bureau — come straight from the ledger, with no re-keying.', points: ['Seven statutory reports, each downloadable as CSV', 'Flexible report builder for custom extracts', 'A complete audit trail of every action', 'End-of-day, week and year closure controls'], shot: 'reports' },
   { id: 'hr', eyebrow: 'HR & Payroll', title: 'Your people, on the same platform', text: 'Manage the full employee lifecycle on the same platform that controls staff roles and permissions — from onboarding and leave to monthly payroll with statutory deductions.', points: ['Employees, organisation, grades and leave', 'Payroll with PAYE, pension and NHF', 'Appraisals, training and recruitment'], shot: 'hr' },
 ];
 
@@ -84,6 +88,7 @@ export const MILESTONES = [
   { year: 'Core launch', text: 'Core banking, teller operations, accounting and reporting go live for the first institutions.' },
   { year: 'Expansion', text: 'Lending, agency banking, HR & payroll and analytics added to the platform.' },
   { year: 'Digital', text: 'Internet banking, mobile apps, USSD, bills payment and transaction 2FA launched.' },
+  { year: 'Everywhere', text: 'Digital loans, automatic reconciliation and a flexible report builder added, with the platform in English, Yoruba, Hausa and Igbo.' },
 ];
 
 export const COMMITMENTS: Item[] = [
@@ -96,16 +101,16 @@ export const PERKS = ['Competitive salary and annual bonus', 'HMO for you and yo
 
 // Headline numbers for the home page (from the core banking website export).
 export const STATS = [
-  { value: '20+', label: 'Integrated banking modules' },
+  { value: String(LIVE_COUNT), label: 'Integrated banking modules' },
   { value: '4-eyes', label: 'Maker-checker on every sensitive action' },
   { value: '2FA', label: 'On every staff & customer transaction' },
   { value: '0', label: 'Servers for your institution to buy or run' },
 ];
 
 // Subscription plans (from the core banking website export). Monthly prices, before 7.5% VAT.
-export const PLANS = [
+export const PLANS: { name: string; price: string; for: string; featured?: boolean; features: string[]; soon?: string[] }[] = [
   { name: 'Base', price: '₦250,000', for: 'Unit MFBs going digital', features: ['Core banking & accounts', 'Teller, till & vault', 'GL & financial accounting', 'Regulatory reporting', '10 users · 1 branch'] },
-  { name: 'Base+', price: '₦600,000', for: 'State MFBs scaling up', featured: true, features: ['Everything in Base', 'Loans, savings & investments', 'Agency banking & cards', 'AML monitoring & BI', '40 users · 5 branches'] },
-  { name: 'Enterprise', price: '₦1,200,000', for: 'National MFBs & banks', features: ['Every module', 'HR & payroll, PFI lending', 'SME marketplace & open API', 'Priority support', '150 users · 25 branches'] },
+  { name: 'Base+', price: '₦600,000', for: 'State MFBs scaling up', featured: true, features: ['Everything in Base', 'Loans, savings & investments', 'Agency banking & cards', 'Deposit products & customer messaging', 'AML monitoring & BI', '40 users · 5 branches'], soon: ['Payment links & invoicing', 'AI support agent & WhatsApp Banking'] },
+  { name: 'Enterprise', price: '₦1,200,000', for: 'National MFBs & banks', features: ['Every module', 'HR & payroll, PFI lending', 'SME marketplace & open API', 'Flexible report builder', 'Priority support', '150 users · 25 branches'], soon: ['Card service & system backup', 'Core migration service'] },
 ];
 export const PRICING_NOTE = 'Monthly prices shown before 7.5% VAT. Quarterly billing saves 5%; annual prepayment saves about 15%. A one-off implementation fee applies.';

@@ -1,7 +1,7 @@
 // Drawn mock-ups of VaPicha screens for the product tour (illustrative data, not real customers).
 // Adapted from docs/core-banking-site-export/screens/Shots.tsx without the charting library.
 import type { ReactNode } from 'react';
-import { ArrowDownLeft, ArrowUpRight, ShieldCheck, Zap, Tv, Smartphone, Wallet, CheckCircle2, Landmark, LayoutDashboard, Users, ArrowLeftRight, Receipt, FileBarChart } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, ShieldCheck, Zap, Tv, Smartphone, Wallet, CheckCircle2, Landmark, LayoutDashboard, Users, ArrowLeftRight, Receipt, FileBarChart, Bot } from 'lucide-react';
 import type { Feature } from './site-content';
 
 function Frame({ url, children }: { url: string; children: ReactNode }) {
@@ -57,6 +57,26 @@ function WebBankingShot() {
  </div></Frame>;
 }
 
+/** Phone-frame mock-up of the customer mobile app's home tab. */
+export function PhoneShot() {
+ return <div className="phone" aria-hidden="true"><div className="phone-top"><b>VaPicha</b><small>Mobile banking</small></div><div className="phone-body">
+  <div className="shot-card shot-balance"><small>Total balance</small><b>₦3,691,973.12</b></div>
+  <div className="phone-actions">{['Transfer','Pay','Loans','Statement'].map(l=><span key={l}>{l}</span>)}</div>
+  {([['Salary — Acme Ltd','+₦850,000',true],['Transfer to Chidi O.','−₦45,000',false],['MTN Airtime','−₦2,000',false]] as const).map(([n,a,c])=><Row key={n} className="shot-field" a={n} b={<b className={c?'up':''}>{a}</b>}/>)}
+ </div><div className="phone-tabs"><b>Home</b><span>Transfer</span><span>Pay</span><span>More</span></div></div>;
+}
+function MobileShot() { return <div className="phone-stage"><PhoneShot/></div>; }
+
+function AssistantShot() {
+ return <Frame url="AI support · preview"><div className="shot-main shot-chat">
+  <div className="shot-card shot-balance"><Row a={<><Bot size={14}/> <b>Your virtual assistant</b></>} b="Preview"/></div>
+  <p className="bot">To help with your account, I first need to verify you.</p>
+  <p className="me">Okay, I’ve entered my verification code.</p>
+  <p className="bot">Thank you, Adebayo. Your current account balance is <b>₦1,784,846.24</b>.</p>
+  <div className="phone-chips">{['Balance','Last 5 transactions','Request a card'].map(q=><span key={q}>{q}</span>)}</div>
+ </div></Frame>;
+}
+
 function BillsShot() {
  const cats = [[Smartphone,'Airtime'],[Zap,'Electricity'],[Tv,'Cable TV'],[Wallet,'Data']] as const;
  return <Frame url="control.vapicha.africa/bills"><AppShell active={5}>
@@ -89,5 +109,5 @@ function HrShot() {
  </AppShell></Frame>;
 }
 
-const SHOTS: Record<Feature['shot'], () => ReactNode> = { dashboard: DashboardShot, teller: TellerShot, loans: LoanShot, web: WebBankingShot, bills: BillsShot, reports: ReportsShot, hr: HrShot };
+const SHOTS: Record<Feature['shot'], () => ReactNode> = { dashboard: DashboardShot, teller: TellerShot, loans: LoanShot, mobile: MobileShot, assistant: AssistantShot, web: WebBankingShot, bills: BillsShot, reports: ReportsShot, hr: HrShot };
 export function Screen({ name }: { name: Feature['shot'] }) { const S = SHOTS[name]; return <S/>; }

@@ -4,11 +4,11 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import { SiteShell, PageHero, SectionHeading, CtaBand } from '../site-shell';
 import { ADVANTAGES, IMPLEMENTATION, SEGMENTS, SOLUTIONS } from '../site-content';
 
-export const metadata: Metadata = { title: 'Solutions — VaPicha', description: 'Eight connected solution areas on one ledger: core banking, branch operations, lending, digital channels, payments, compliance, HR and analytics.' };
+export const metadata: Metadata = { title: 'Solutions — VaPicha', description: 'Nine connected solution areas on one ledger: core banking, branch operations, lending, digital channels, payments, customer engagement, compliance, HR and analytics.' };
 
 export default function SolutionsPage() {
  return <SiteShell>
-  <PageHero eyebrow="SOLUTIONS" title="One platform." accent="Every part of your institution." text="Eight connected solution areas sharing one real-time ledger, one security model and one audit trail. Switch on what you need today and grow into the rest.">
+  <PageHero eyebrow="SOLUTIONS" title="One platform." accent="Every part of your institution." text="Nine connected solution areas sharing one real-time ledger, one security model and one audit trail. Switch on what you need today and grow into the rest.">
    <div className="page-hero-links">{SOLUTIONS.map(s=><a key={s.id} href={'#'+s.id}>{s.title}</a>)}</div>
   </PageHero>
 

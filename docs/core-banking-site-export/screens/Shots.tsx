@@ -1,7 +1,7 @@
 // Product screenshots rendered as live, theme-aware mock-ups of real VaPicha screens inside a browser frame.
 import type { ReactNode } from 'react'
 import { Area, AreaChart, Bar, BarChart, ResponsiveContainer, XAxis } from 'recharts'
-import { ArrowDownLeft, ArrowUpRight, ShieldCheck, Zap, Tv, Smartphone, Wallet, CheckCircle2, Landmark, LayoutDashboard, Users, ArrowLeftRight, Receipt, FileBarChart } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, ShieldCheck, Zap, Tv, Smartphone, Wallet, CheckCircle2, Landmark, LayoutDashboard, Users, ArrowLeftRight, Receipt, FileBarChart, Bot } from 'lucide-react'
 import { cn } from '../../../lib/shadcn/utils'
 
 export function BrowserFrame({ url, children, className }: { url: string; children: ReactNode; className?: string }) {
@@ -112,8 +112,49 @@ export function LoanShot() {
   )
 }
 
-export function WebBankingShot() {
+/** Phone-frame mock of the customer mobile banking app (home tab). */
+export function MobileAppShot() {
   return (
+    <div className="mx-auto w-56 rounded-[2rem] border-4 border-border bg-background shadow-retool-lg">
+      <div className="rounded-t-[1.6rem] bg-primary px-3 pb-2 pt-3 text-primary-foreground">
+        <p className="text-[10px] font-bold">VaPicha</p>
+        <p className="text-[8px] opacity-80">Mobile banking</p>
+      </div>
+      <div className="space-y-2 p-2.5 text-[9px]">
+        <div className="rounded-lg bg-primary p-2.5 text-primary-foreground">
+          <p className="text-[7px] uppercase opacity-80">Total balance</p>
+          <p className="text-sm font-bold">₦3,691,973.12</p>
+          <div className="mt-1 h-1 rounded-full bg-primary-foreground/25"><div className="h-full w-1/3 rounded-full bg-primary-foreground/90" /></div>
+        </div>
+        <div className="grid grid-cols-4 gap-1">{['Transfer', 'Pay', 'Store', 'Statement'].map((l) => <div key={l} className="rounded-md border border-border bg-card py-1.5 text-center text-[7px] font-medium">{l}</div>)}</div>
+        {[['Salary — Acme Ltd', '+₦850,000', true], ['Transfer to Chidi O.', '−₦45,000', false], ['MTN Airtime', '−₦2,000', false]].map(([n, a, c]) => (
+          <div key={String(n)} className="flex items-center justify-between rounded-md border border-border bg-card px-2 py-1.5"><span>{n}</span><span className={cn('font-semibold', c ? 'text-green-600 dark:text-green-400' : '')}>{a}</span></div>
+        ))}
+      </div>
+      <div className="flex justify-around border-t border-border bg-card py-1.5 text-[7px] text-muted-foreground"><span className="font-semibold text-foreground">Home</span><span>Transfer</span><span>Pay</span><span>More</span></div>
+      <div className="flex justify-end px-2 pb-2"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground"><Bot className="h-3.5 w-3.5" /></span></div>
+    </div>
+  )
+}
+
+/** Mock of the floating AI banking assistant (widget + verified account answer). */
+export function AssistantShot() {
+  return (
+    <BrowserFrame url="bank.vapicha.com/mobile — AI assistant">
+      <div className="relative space-y-2 bg-background p-3">
+        <div className="flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-primary-foreground">
+          <Bot className="h-4 w-4" /><div><p className="text-[10px] font-bold">Vera</p><p className="text-[8px] opacity-80">Your virtual banking assistant</p></div>
+        </div>
+        <div className="max-w-[85%] rounded-lg border border-border bg-card px-2.5 py-1.5 text-[9px]">To help with your account, I first need to verify you. Please reply with your phone number and your 10-digit account number.</div>
+        <div className="ml-auto max-w-[85%] rounded-lg bg-primary px-2.5 py-1.5 text-[9px] text-primary-foreground">08031234567 · 0118328968</div>
+        <div className="max-w-[85%] rounded-lg border border-border bg-card px-2.5 py-1.5 text-[9px]">You're verified, Adebayo. Your current account balance is <span className="font-bold">₦1,784,846.24</span>. Your last transactions were…</div>
+        <div className="flex gap-1">{['Balance', 'Last 5 transactions', 'Request a card'].map((q) => <span key={q} className="rounded-full border border-border px-2 py-0.5 text-[7px] text-muted-foreground">{q}</span>)}</div>
+      </div>
+    </BrowserFrame>
+  )
+}
+
+export function WebBankingShot() {  return (
     <BrowserFrame url="bank.vapicha.com/ib">
       <div className="space-y-3 bg-background p-3">
         <div className="flex items-center justify-between"><p className="text-sm font-semibold">Good morning, Funmilayo</p><span className="rounded-sm border border-border px-2 py-0.5">Personal web banking</span></div>

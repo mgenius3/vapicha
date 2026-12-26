@@ -209,9 +209,9 @@ html[data-theme=light] .timeline li::before{box-shadow:0 0 0 5px var(--night)}
 .footer-logo img.brand-dark{clip-path:polygon(0 0,100% 0,100% 67%,33% 67%,33% 100%,0 100%)}
 .footer-logo img.brand-light{clip-path:polygon(0 0,100% 0,100% 71%,33% 71%,33% 100%,0 100%)}
 
-/* Six menu links don't fit beside the logo and Book a demo below 900px, so use the ☰ menu from there
+/* Seven menu links don't fit beside the logo and Book a demo below 1020px, so use the ☰ menu from there
    (the original layout only switched below 560px). */
-@media(max-width:900px){
+@media(max-width:1020px){
  .nav .mobile-menu{display:flex;padding:6px}
  .nav .navlinks{display:none;position:absolute;left:20px;right:20px;top:72px;border:1px solid var(--line);box-shadow:0 16px 30px #0003;padding:20px;border-radius:8px;align-items:stretch;gap:0;z-index:60}
  .nav .navlinks.open{display:flex;flex-direction:column}
@@ -220,3 +220,36 @@ html[data-theme=light] .timeline li::before{box-shadow:0 0 0 5px var(--night)}
 }
 .footer-company-link{text-decoration:underline;text-underline-offset:3px}
 .footer-company-link:hover{color:var(--mint)}
+
+/* Module catalogue (Products page, home preview) */
+.module-card{display:flex;flex-direction:column}
+.module-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.module-tag{display:inline-block;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:0;line-height:1.5;white-space:nowrap;background:#148f7b22;color:var(--mint)}
+.module-tag.popular{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.module-tag.soon{background:#f4c67c22;color:var(--amber)}
+.eyebrow>.module-tag{width:auto;height:auto;transform:none;border-radius:20px;margin-left:10px}
+.eyebrow>.module-tag.soon{background:#f4c67c22}
+.module-card .page-checks{margin-top:auto;padding-top:16px;gap:6px}
+.module-card .page-checks li{font-size:13px;color:var(--muted)}
+.module-card.soon .page-icon,.module-card.soon .page-checks svg{color:var(--muted)}
+.group-card h3{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:0}
+.plan li.plan-soon{opacity:.8}.plan-soon em{font-style:normal;font-weight:700;color:var(--amber);white-space:nowrap}
+html[data-theme=light] .module-tag.soon,html[data-theme=light] .plan:not(.popular) .plan-soon em{color:#8a5a00}
+
+/* Phone mock-up */
+.phone{width:230px;border:5px solid #24384f;border-radius:32px;overflow:hidden;background:var(--night);font-size:10px;box-shadow:0 30px 70px #0006;pointer-events:none;user-select:none}
+.phone-top{padding:14px 14px 10px;background:linear-gradient(135deg,var(--blue),#0d5c63);color:#fff}.phone-top b{display:block;font-size:13px}.phone-top small{font-size:9px;opacity:.8}
+.phone-body{display:grid;gap:8px;padding:10px}
+.phone-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.phone-actions span{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 0;text-align:center;font-size:8px;font-weight:600}
+.phone .up{color:#3ccf8e}html[data-theme=light] .phone .up{color:#13795b}
+.phone-tabs{display:flex;justify-content:space-around;padding:9px 0 12px;border-top:1px solid var(--line);background:var(--surface);font-size:8px;color:var(--muted)}.phone-tabs b{color:var(--mint)}
+.phone-stage{display:grid;place-items:center;padding:36px 0;border:1px solid var(--line);border-radius:18px;background:radial-gradient(circle at 50% 30%,#148f7b33,transparent 65%),var(--surface)}
+.shot-chat{padding:16px;gap:12px}.shot-chat p{max-width:80%;border-radius:10px;padding:9px 12px;font-size:12px;line-height:1.5}
+.shot-chat .bot{border:1px solid var(--line);background:var(--surface)}.shot-chat .me{justify-self:end;background:var(--teal);color:#fff}
+.phone-chips{display:flex;flex-wrap:wrap;gap:6px}.phone-chips span{border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:10px;color:var(--muted)}
+/* The hero's own paragraph styles would otherwise enlarge the text inside the mock-up. */
+.page-hero .shot p{margin-top:0;color:inherit}.page-hero .shot-title{font-size:13px}.page-hero .shot-sub{font-size:10px}
+.home-hero-shot{padding-bottom:130px}.home-hero-phone{position:absolute;left:-46px;bottom:-20px}.home-hero-phone .phone{width:176px;font-size:8px}
+.home-hero-phone .phone-actions span{font-size:7px}.home-hero-phone .shot-field{padding:4px 6px}
+@media(max-width:1100px){.home-hero-phone{left:18px}.home-hero-shot::before{inset:-22px -16px}}
+@media(max-width:560px){.home-hero-shot{padding-bottom:0}.home-hero-phone{position:static;display:grid;place-items:center;margin-top:24px}.home-hero-phone .phone{width:230px;font-size:10px}}

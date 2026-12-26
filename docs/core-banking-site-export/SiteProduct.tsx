@@ -1,9 +1,9 @@
 // Product tour: alternating feature descriptions and screenshots, plus security and integration credentials.
 import type { ReactNode } from 'react'
-import { Check, ShieldCheck, KeyRound, Mail, Smartphone, Plug, FileCheck2 } from 'lucide-react'
+import { Check, ShieldCheck, KeyRound, Mail, Smartphone, Plug, FileCheck2, Bot } from 'lucide-react'
 import { COMPANY } from './siteData'
 import { Container, CtaBand, Eyebrow, PageHero, SectionHeading } from './ui'
-import { BillsShot, DashboardShot, LoanShot, ReportsShot, TellerShot, WebBankingShot } from './screens/Shots'
+import { AssistantShot, BillsShot, DashboardShot, LoanShot, MobileAppShot, ReportsShot, TellerShot, WebBankingShot } from './screens/Shots'
 import { cn } from '../../lib/shadcn/utils'
 
 type Feature = { id: string; eyebrow: string; title: string; text: string; points: string[]; shot: ReactNode }
@@ -12,9 +12,11 @@ const FEATURES: Feature[] = [
   { id: 'dashboard', eyebrow: 'Command centre', title: 'See the whole bank at a glance', text: 'Deposits, loan book, inflows and outflows, branch performance and recent postings update in real time from the same ledger your accountants use.', points: ['Operations and executive BI dashboards', 'Branch, product and officer drill-downs', 'Transaction monitoring with AML risk scores'], shot: <DashboardShot /> },
   { id: 'teller', eyebrow: 'Branch operations', title: 'Fast, controlled counter service', text: 'Tellers find customers in seconds, see balances and KYC limits, and post deposits, withdrawals and transfers — each confirmed with a hardware token, authenticator or email code.', points: ['Tills and vault with balancing and EOD checks', 'Maker-checker reversals and backdating', 'Printable receipts with verification codes'], shot: <TellerShot /> },
   { id: 'lending', eyebrow: 'Lending', title: 'From application to provisioning', text: 'Book loans from configurable products, track repayment schedules and days past due, and let the system classify and provision the portfolio for regulatory reporting.', points: ['Restructuring, moratorium and write-off', 'PFI wholesale on-lending and end-beneficiaries', 'Overdrafts, fixed deposits and placements'], shot: <LoanShot /> },
-  { id: 'digital', eyebrow: 'Web banking', title: 'Personal and corporate online banking', text: 'Customers check balances, download statements, transfer to any Nigerian bank and pay bills. Companies get initiator and authoriser roles that follow their signing mandate.', points: ['Authenticator 2FA on every payment', 'Saved beneficiaries and daily limits', 'Receipts for every transaction'], shot: <WebBankingShot /> },
+  { id: 'digital', eyebrow: 'Mobile banking app', title: 'Your bank in every customer’s pocket', text: 'A phone-first app with balances, transfers, bills, payment links, invoices and the storefront — the same ledger, limits and 2FA as the branch. Customers sign in with their web banking profile, and the bank can ship test APK builds.', points: ['Bottom-tab app: home, transfer, pay and more', 'Transfers with authenticator 2FA and corporate approvals', 'Payment links, invoices and storefront on mobile', 'Test APK programme for bank users'], shot: <MobileAppShot /> },
+  { id: 'assistant', eyebrow: 'AI & engagement', title: 'An AI agent that knows your bank', text: 'A floating assistant on every customer page answers app questions and — after verifying the customer’s phone number and account number — reads out balances and recent transactions from live data. Staff get a process guide, and the agent’s name, icon and welcome are yours to customise.', points: ['Verify-first account answers from live data', 'Configurable name, icon, welcome and quick replies', 'WhatsApp Banking with a keyword service menu', 'Broadcasts over email, SMS, WhatsApp and in-app'], shot: <AssistantShot /> },
+  { id: 'web', eyebrow: 'Web banking', title: 'Personal and corporate online banking', text: 'Customers check balances, download statements, transfer to any Nigerian bank and pay bills. Companies get initiator and authoriser roles that follow their signing mandate.', points: ['Authenticator 2FA on every payment', 'Saved beneficiaries and daily limits', 'Receipts for every transaction'], shot: <WebBankingShot /> },
   { id: 'bills', eyebrow: 'Bills & payments', title: 'Bills payment on every channel', text: 'Airtime, data, electricity, cable TV, education PINs and water — at the branch, through agents and online. Validated with the biller first, refunded automatically if the switch fails.', points: ['Interswitch, eTranzact, Chams and VTPass', 'Primary/fallback routing per service', 'Electricity tokens and PINs on the receipt'], shot: <BillsShot /> },
-  { id: 'reporting', eyebrow: 'Compliance', title: 'Regulatory reporting from live data', text: 'CBN returns, prudential ratios, financial statements and operational reports come straight from the ledger — no spreadsheets, no re-keying.', points: ['Financial, credit, e-channel and posting reports', 'Complete audit trail of every action', 'End-of-day, week and year closure controls'], shot: <ReportsShot /> },
+  { id: 'reporting', eyebrow: 'Compliance', title: 'Regulatory reporting from live data', text: 'CBN returns, prudential ratios and the full statutory pack — 3-Tiered KYC, AML, ICAD, NDIC, PEP and credit bureau — straight from the ledger, each downloadable as CSV.', points: ['Seven statutory reports, one click to CSV', 'Financial, credit, e-channel and posting reports', 'Flexible report builder for custom extracts', 'End-of-day, week and year closure controls'], shot: <ReportsShot /> },
 ]
 
 const SECURITY = [
@@ -23,6 +25,7 @@ const SECURITY = [
   { icon: Mail, title: 'Email codes', text: 'One-time codes to the user’s sign-in address.' },
   { icon: ShieldCheck, title: 'Maker-checker', text: 'Four-eyes approval on sensitive actions and corporate payments.' },
   { icon: FileCheck2, title: 'Audit trail', text: 'Every posting, approval and setting change recorded.' },
+  { icon: Bot, title: 'AI guardrails', text: 'The AI agent verifies customers (phone + account) before account answers and only quotes live, real figures.' },
   { icon: Plug, title: 'Switch integrations', text: 'NIBSS NIP & EasyPay, Interswitch, eTranzact, Chams, VTPass.' },
 ]
 
