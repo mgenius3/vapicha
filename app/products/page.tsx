@@ -7,7 +7,7 @@ import { CATALOG, LIVE_COUNT, SOON_COUNT } from '../catalog';
 export const metadata: Metadata = { title: 'Products & services — VaPicha', description: 'Every VaPicha module in one place: core banking, branch operations, lending, deposits, digital channels, compliance, finance, HR and more.' };
 
 const HOW = [
- { title: 'Start with the core', text: 'Accounts, teller, accounting and approvals come with every plan.' },
+ { title: 'Start with the core', text: 'Accounts, teller, accounting and approvals come with every plan. So do AI support chat, email and in-app messages, the offline desk, migration, backup and the video walkthrough.' },
  { title: 'Add what you need', text: 'Switch on more modules as your institution and your strategy grow.' },
  { title: 'One set of records', text: 'A repayment posted by a teller shows in the accounts, the reports and the customer’s app.' },
  { title: 'Nothing to install', text: 'It all runs in the cloud — no servers and no upgrade weekends.' },

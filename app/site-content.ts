@@ -109,8 +109,8 @@ export const STATS = [
 
 // Subscription plans (from the core banking website export). Monthly prices, before 7.5% VAT.
 export const PLANS: { name: string; price: string; for: string; featured?: boolean; features: string[]; soon?: string[] }[] = [
-  { name: 'Base', price: '₦250,000', for: 'Unit MFBs going digital', features: ['Core banking & accounts', 'Teller, till & vault', 'GL & financial accounting', 'Regulatory reporting', '10 users · 1 branch'] },
-  { name: 'Base+', price: '₦600,000', for: 'State MFBs scaling up', featured: true, features: ['Everything in Base', 'Loans, savings & investments', 'Agency banking & cards', 'Deposit products & customer messaging', 'AML monitoring & BI', 'AI support agent', '40 users · 5 branches'], soon: ['Payment links & invoicing', 'WhatsApp Banking'] },
-  { name: 'Enterprise', price: '₦1,200,000', for: 'National MFBs & banks', features: ['Every module', 'HR & payroll, PFI lending', 'SME marketplace & open API', 'Flexible report builder', 'Priority support', 'Core migration & system backup', '150 users · 25 branches'], soon: ['Card service'] },
+  { name: 'Base', price: '₦250,000', for: 'Unit MFBs going digital', features: ['Core banking & accounts', 'Teller, till & vault', 'GL & financial accounting', 'Regulatory reporting', 'AI support chat for customers & staff', 'Email & in-app messages, offline desk', 'Migration service, backup & video walkthrough', '10 users · 1 branch'] },
+  { name: 'Base+', price: '₦600,000', for: 'State MFBs scaling up', featured: true, features: ['Everything in Base', 'Loans, savings & investments', 'Agency banking & cards', 'Deposit products', 'AML monitoring & BI', '40 users · 5 branches'], soon: ['Payment links & invoicing', 'WhatsApp Banking'] },
+  { name: 'Enterprise', price: '₦1,200,000', for: 'National MFBs & banks', features: ['Every module', 'HR & payroll, PFI lending', 'SME marketplace & open API', 'Flexible report builder', 'Priority support', '150 users · 25 branches'], soon: ['Card service'] },
 ];
 export const PRICING_NOTE = 'Plans are quoted in naira, per month and before 7.5% VAT. Request a quote for the price that fits your institution. Quarterly billing saves 5%; annual prepayment saves about 15%. A one-off implementation fee applies.';
