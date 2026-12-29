@@ -70,10 +70,10 @@ function MobileShot() { return <div className="phone-stage"><PhoneShot/></div>; 
 function AssistantShot() {
  return <Frame url="AI support · preview"><div className="shot-main shot-chat">
   <div className="shot-card shot-balance"><Row a={<><Bot size={14}/> <b>Your virtual assistant</b></>} b="Preview"/></div>
-  <p className="bot">To help with your account, I first need to verify you.</p>
-  <p className="me">Okay, I’ve entered my verification code.</p>
-  <p className="bot">Thank you, Adebayo. Your current account balance is <b>₦1,784,846.24</b>.</p>
-  <div className="phone-chips">{['Balance','Last 5 transactions','Request a card'].map(q=><span key={q}>{q}</span>)}</div>
+  <p className="bot">Hello! Ask me how to do something in internet banking.</p>
+  <p className="me">How do I add a beneficiary?</p>
+  <p className="bot">Open <b>Beneficiaries</b> in the menu, then add the person’s bank and account number.</p>
+  <div className="phone-chips">{['Send money','Pay a bill','Find my statement'].map(q=><span key={q}>{q}</span>)}</div>
  </div></Frame>;
 }
 

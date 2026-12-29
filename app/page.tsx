@@ -10,7 +10,7 @@ import { PhoneShot, Screen } from './screens';
 const SPOTLIGHT = [
  { icon: Smartphone, title: 'Mobile banking app', text: 'Balances, transfers, bills and statements in a phone-first app.', tag: 'New' },
  { icon: HandCoins, title: 'Digital loans', text: 'Customers apply, accept the terms and repay from their phone.', tag: 'New' },
- { icon: Bot, title: 'AI support agent', text: 'Verifies the customer, then answers from their account data.', tag: 'Soon' },
+ { icon: Bot, title: 'AI support agent', text: 'Shows customers and staff how to get things done, step by step.', tag: 'Soon' },
  { icon: MessageCircle, title: 'WhatsApp Banking', text: 'Balances and mini statements from a simple keyword menu.', tag: 'Soon' },
 ] as const;
 
