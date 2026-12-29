@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Bot, CheckCircle2, FileText, HandCoins, MessageCircle, ShieldCheck, Smartphone } from 'lucide-react';
 import { SiteShell, SectionHeading, CtaBand, Eyebrow, ModuleTag } from './site-shell';
-import { CATALOG, LIVE_COUNT, SOON_COUNT } from './catalog';
+import { CATALOG, MODULE_COUNT } from './catalog';
 import { ADVANTAGES, SEGMENTS, SOLUTIONS, STATS } from './site-content';
 import { PhoneShot, Screen } from './screens';
 // import BankStrip from './bank-strip'; // hidden for now, see the comment in the page body
@@ -11,7 +11,7 @@ const SPOTLIGHT = [
  { icon: Smartphone, title: 'Mobile banking app', text: 'Balances, transfers, bills and statements in a phone-first app.', tag: 'New' },
  { icon: HandCoins, title: 'Digital loans', text: 'Customers apply, accept the terms and repay from their phone.', tag: 'New' },
  { icon: Bot, title: 'AI support agent', text: 'Shows customers and staff how to get things done, step by step.', tag: 'New' },
- { icon: MessageCircle, title: 'WhatsApp Banking', text: 'Balances and mini statements from a simple keyword menu.', tag: 'Soon' },
+ { icon: MessageCircle, title: 'WhatsApp Banking', text: 'Balances and mini statements from a simple keyword menu.', tag: undefined },
 ] as const;
 
 export default function Home() {
@@ -37,7 +37,7 @@ export default function Home() {
   </div></section>
 
   <section className="page-section alt" id="catalogue"><div className="container">
-   <div className="home-heading-row"><SectionHeading eyebrow="PRODUCTS & SERVICES" title={`${LIVE_COUNT} modules today,`} accent={`${SOON_COUNT} more on the way.`}/><Link className="text-link" href="/products">Browse them all <ArrowRight size={16}/></Link></div>
+   <div className="home-heading-row"><SectionHeading eyebrow="PRODUCTS & SERVICES" title={`${MODULE_COUNT} modules,`} accent="one platform."/><Link className="text-link" href="/products">Browse them all <ArrowRight size={16}/></Link></div>
    <div className="page-grid g3">{CATALOG.map(g=><Link key={g.id} href={`/products#${g.id}`} className="page-card solution-link group-card"><h3>{g.label}<span className="module-tag">{g.items.length}</span></h3><p>{g.blurb}</p><span className="learn-more">Explore <ArrowRight size={13}/></span></Link>)}</div>
   </div></section>
 

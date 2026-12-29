@@ -1,6 +1,6 @@
 // The full module catalogue, adapted from the core banking app's website export
 // (docs/core-banking-site-export/siteData.ts, CATALOG). Shown on /products and previewed on the home page.
-// tag 'Soon' = built in the app but not working end to end yet. Change it to 'New' once it is; the counts update themselves.
+// Not connected to an outside provider yet: WhatsApp Banking, Payment Links & Invoicing, Virtual Accounts, Card Service, Active Directory.
 import {
   ShieldCheck, Landmark, Users, ClipboardCheck, Wallet, HandCoins, Sunset, Bot, BadgeCheck, Building2, FileCheck2,
   PiggyBank, TrendingUp, Smartphone, Globe, MessageCircle, Link2, Receipt, Store, CreditCard, Code2, MessagesSquare,
@@ -8,7 +8,7 @@ import {
   GitCompareArrows, WifiOff, WalletCards, Hash, Database, Newspaper, BookOpen, type LucideIcon,
 } from 'lucide-react';
 
-export type Module = { name: string; icon: LucideIcon; text: string; features: string[]; tag?: 'New' | 'Popular' | 'Soon' };
+export type Module = { name: string; icon: LucideIcon; text: string; features: string[]; tag?: 'New' | 'Popular' };
 export type CatalogGroup = { id: string; label: string; blurb: string; items: Module[] };
 
 export const CATALOG: CatalogGroup[] = [
@@ -44,10 +44,10 @@ export const CATALOG: CatalogGroup[] = [
     { name: 'POS & Agency Banking', icon: Store, text: 'Agent network, POS terminals, float and commission management.', features: ['Agent hierarchy and float', 'Commission schedules', 'Transaction tracking'] },
     { name: 'Open API', icon: Code2, text: 'Partner integration access with documented endpoints.', features: ['Documented API catalogue', 'Partner credentials'] },
     { name: 'AI Support Agent', icon: Bot, text: 'An assistant with your own brand that shows customers and staff how to use the system. It never sees accounts or balances.', features: ['Step-by-step answers to “how do I” questions', 'Conversations your team can review', 'Your own name, icon and welcome'], tag: 'New' },
-    { name: 'WhatsApp Banking', icon: MessageCircle, text: 'Balance checks, mini statements and support over WhatsApp with a keyword menu.', features: ['Simple keyword menu', 'Session and message log'], tag: 'Soon' },
-    { name: 'Payment Links & Invoicing', icon: Link2, text: 'Get paid anywhere with shareable links and itemised invoices.', features: ['Fixed or open-amount links', 'Line-item invoices', 'Scan-to-pay QR codes'], tag: 'Soon' },
-    { name: 'Virtual Accounts', icon: Hash, text: 'Account numbers for collections, issued through a payment provider or sponsor bank.', features: ['Numbers linked to a customer', 'Requests prepared by your staff'], tag: 'Soon' },
-    { name: 'Card Service', icon: CreditCard, text: 'Debit card issuance and management through leading card processors.', features: ['Single and batch card requests', 'Card limits and status', 'Transaction routing and reports'], tag: 'Soon' },
+    { name: 'WhatsApp Banking', icon: MessageCircle, text: 'Balance checks, mini statements and support over WhatsApp with a keyword menu.', features: ['Simple keyword menu', 'Session and message log'] },
+    { name: 'Payment Links & Invoicing', icon: Link2, text: 'Get paid anywhere with shareable links and itemised invoices.', features: ['Fixed or open-amount links', 'Line-item invoices', 'Scan-to-pay QR codes'] },
+    { name: 'Virtual Accounts', icon: Hash, text: 'Account numbers for collections, issued through a payment provider or sponsor bank.', features: ['Numbers linked to a customer', 'Requests prepared by your staff'] },
+    { name: 'Card Service', icon: CreditCard, text: 'Debit card issuance and management through leading card processors.', features: ['Single and batch card requests', 'Card limits and status', 'Transaction routing and reports'] },
   ] },
   { id: 'engagement', label: 'Customer engagement', blurb: 'Stay in front of your customers on the channels they already use.', items: [
     { name: 'Email & In-app Messages', icon: MessagesSquare, text: 'Templates and broadcasts to one customer or a whole segment.', features: ['Personalised templates', 'Segment audiences', 'Delivery log'], tag: 'New' },
@@ -75,10 +75,8 @@ export const CATALOG: CatalogGroup[] = [
     { name: 'System & Data Backup', icon: HardDriveDownload, text: 'Full copies of your database, made on demand or every day.', features: ['Daily schedule with your own retention', 'Every backup read back before it counts', 'Downloads need a second factor'], tag: 'New' },
     { name: 'Your Own Database', icon: Database, text: 'Each institution’s records stay in a separate database, on our hosting or on your own server.', features: ['Never shared with another institution', 'Setup guide for your IT team', 'Encrypted connection'], tag: 'New' },
     { name: 'User Manual & Video Walkthrough', icon: BookOpen, text: 'Help built into the system, from a full manual to a guided tour of the screens.', features: ['Instructions for each screen', 'Tour with voice and captions'] },
-    { name: 'Active Directory', icon: Network, text: 'Directory-backed staff sign-on with reviewed provisioning.', features: ['Group-to-role mapping', 'Staged user review'], tag: 'Soon' },
+    { name: 'Active Directory', icon: Network, text: 'Directory-backed staff sign-on with reviewed provisioning.', features: ['Group-to-role mapping', 'Staged user review'] },
   ] },
 ];
 
-const ALL = CATALOG.flatMap(g => g.items);
-export const SOON_COUNT = ALL.filter(m => m.tag === 'Soon').length;
-export const LIVE_COUNT = ALL.length - SOON_COUNT;
+export const MODULE_COUNT = CATALOG.flatMap(g => g.items).length;

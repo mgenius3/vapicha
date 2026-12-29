@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { SiteShell, PageHero, SectionHeading, ModuleTag } from '../site-shell';
-import { CATALOG, LIVE_COUNT, SOON_COUNT } from '../catalog';
+import { CATALOG, MODULE_COUNT } from '../catalog';
 
 export const metadata: Metadata = { title: 'Products & services — VaPicha', description: 'Every VaPicha module in one place: core banking, branch operations, lending, deposits, digital channels, compliance, finance, HR and more.' };
 
@@ -15,12 +15,12 @@ const HOW = [
 
 export default function ProductsPage() {
  return <SiteShell>
-  <PageHero eyebrow="PRODUCTS & SERVICES" title="Everything you need." accent="On one ledger." text={`${LIVE_COUNT} connected modules, from core banking to digital loans, with ${SOON_COUNT} more on the way. Start with what you need today and switch on the rest as you grow.`}/>
+  <PageHero eyebrow="PRODUCTS & SERVICES" title="Everything you need." accent="On one ledger." text={`${MODULE_COUNT} modules, from core banking to digital loans. Start with what you need today and switch on the rest as you grow.`}/>
   <nav className="product-subnav" aria-label="Catalogue sections"><div className="container">{CATALOG.map(g=><a key={g.id} href={'#'+g.id}>{g.label.split(' & ')[0]}</a>)}</div></nav>
 
   {CATALOG.map((g,i)=><section key={g.id} id={g.id} className={'page-section feature-row'+(i%2?' alt':'')}><div className="container">
    <SectionHeading eyebrow={`0${i+1} · ${g.items.length} MODULES`} title={g.label} text={g.blurb}/>
-   <div className="page-grid g3">{g.items.map(m=><article key={m.name} className={'page-card module-card'+(m.tag==='Soon'?' soon':'')}>
+   <div className="page-grid g3">{g.items.map(m=><article key={m.name} className="page-card module-card">
     <div className="module-top"><span className="page-icon"><m.icon size={22}/></span><ModuleTag tag={m.tag}/></div>
     <h3>{m.name}</h3><p>{m.text}</p><ul className="page-checks">{m.features.map(f=><li key={f}><Check size={13}/>{f}</li>)}</ul>
    </article>)}</div>

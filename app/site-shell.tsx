@@ -56,8 +56,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
 export function Eyebrow({ children }: { children: ReactNode }) { return <div className="eyebrow"><span/>{children}</div>; }
 
-/** Small label for catalogue modules: New, Popular or Coming soon. */
-export function ModuleTag({ tag }: { tag?: Module['tag'] }) { return tag ? <span className={'module-tag '+tag.toLowerCase()}>{tag==='Soon'?'Coming soon':tag}</span> : null; }
+/** Small label for catalogue modules: New or Popular. */
+export function ModuleTag({ tag }: { tag?: Module['tag'] }) { return tag ? <span className={'module-tag '+tag.toLowerCase()}>{tag}</span> : null; }
 
 export function PageHero({ eyebrow, title, accent, text, children }: { eyebrow: string; title: string; accent?: string; text: string; children?: ReactNode }) {
  return <section className="page-hero"><div className="container"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}{accent&&<><br/><span>{accent}</span></>}</h1><p>{text}</p>{children}</div></section>;

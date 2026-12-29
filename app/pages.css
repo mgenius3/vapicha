@@ -226,15 +226,10 @@ html[data-theme=light] .timeline li::before{box-shadow:0 0 0 5px var(--night)}
 .module-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .module-tag{display:inline-block;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:0;line-height:1.5;white-space:nowrap;background:#148f7b22;color:var(--mint)}
 .module-tag.popular{background:transparent;border:1px solid var(--line);color:var(--muted)}
-.module-tag.soon{background:#f4c67c22;color:var(--amber)}
 .eyebrow>.module-tag{width:auto;height:auto;transform:none;border-radius:20px;margin-left:10px}
-.eyebrow>.module-tag.soon{background:#f4c67c22}
 .module-card .page-checks{margin-top:auto;padding-top:16px;gap:6px}
 .module-card .page-checks li{font-size:13px;color:var(--muted)}
-.module-card.soon .page-icon,.module-card.soon .page-checks svg{color:var(--muted)}
 .group-card h3{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:0}
-.plan li.plan-soon{opacity:.8}.plan-soon em{font-style:normal;font-weight:700;color:var(--amber);white-space:nowrap}
-html[data-theme=light] .module-tag.soon,html[data-theme=light] .plan:not(.popular) .plan-soon em{color:#8a5a00}
 
 /* Phone mock-up */
 .phone{width:230px;border:5px solid #24384f;border-radius:32px;overflow:hidden;background:var(--night);font-size:10px;box-shadow:0 30px 70px #0006;pointer-events:none;user-select:none}

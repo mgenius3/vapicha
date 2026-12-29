@@ -5,7 +5,7 @@ import {
   BadgeCheck, Layers, Lock, Handshake, Lightbulb, HeartHandshake, Target, KeyRound, Mail, Plug, FileCheck2,
   Repeat, LifeBuoy, Award, MessagesSquare, type LucideIcon,
 } from 'lucide-react';
-import { LIVE_COUNT } from './catalog';
+import { MODULE_COUNT } from './catalog';
 
 export const COMPANY = {
   name: 'VaPicha',
@@ -34,7 +34,7 @@ export const SOLUTIONS: Solution[] = [
   { id: 'lending', icon: BadgeCheck, title: 'Lending', summary: 'Loan origination to repayment and provisioning — for individual, group and wholesale on-lending.', points: ['Loan products, schedules, restructuring and write-off', 'Group lending including Adashe, Esusu and Ajo', 'Loan classification and provisioning reports', 'Step-by-step approvals and staff task checklists', 'Multi-loan recovery, overdrafts and fixed deposits'] },
   { id: 'digital', icon: Smartphone, title: 'Digital Channels', summary: 'Internet banking, a mobile app, USSD, agency banking and cards for your customers.', points: ['Mobile app with balances, transfers, bills and digital loans', 'Personal and corporate internet banking with 2FA', 'Corporate initiator/authoriser workflows', 'POS and agency banking', 'Card management and third-party integrations'] },
   { id: 'payments', icon: Receipt, title: 'Bills & Payments', summary: 'Airtime, data, electricity, cable TV and other bills across branch, agent and online channels.', points: ['Bills payment through leading Nigerian billers', 'Inward and outward interbank transfers', 'Automatic refunds when a payment fails', 'Tokens and PINs printed on receipts'] },
-  { id: 'engagement', icon: MessagesSquare, title: 'Customer Engagement', summary: 'Reach and serve customers on the channels they already use, in the language they prefer.', points: ['Email and in-app messages to one customer or a whole segment', 'Customer tickets and internal staff chat', 'SME marketplace with merchant storefronts', 'English, Yoruba, Hausa and Igbo', 'AI support agent for customers and staff', 'Coming soon: WhatsApp Banking'] },
+  { id: 'engagement', icon: MessagesSquare, title: 'Customer Engagement', summary: 'Reach and serve customers on the channels they already use, in the language they prefer.', points: ['Email and in-app messages to one customer or a whole segment', 'Customer tickets and internal staff chat', 'SME marketplace with merchant storefronts', 'English, Yoruba, Hausa and Igbo', 'AI support agent for customers and staff', 'WhatsApp Banking'] },
   { id: 'risk', icon: Lock, title: 'Risk, Compliance & Reporting', summary: 'AML transaction monitoring, regulatory returns, reconciliation and a complete audit trail.', points: ['Rule-based AML monitoring and alerts', 'Regulatory returns and prudential ratios', 'Seven statutory reports, each downloadable as CSV', 'Automatic matching of external statements to your ledger', 'Flexible report builder for custom extracts'] },
   { id: 'people', icon: Users, title: 'HR & Payroll', summary: 'The employee lifecycle on the same platform that controls staff roles and permissions.', points: ['Employees, organisation, grades and leave', 'Payroll with PAYE, pension and NHF', 'Appraisals, training and recruitment', 'Exits and clearance'] },
   { id: 'analytics', icon: BarChart3, title: 'Analytics & Automation', summary: 'Scheduled jobs, standing orders, alerts and dashboards that keep operations running.', points: ['Interest accrual, dormancy and fee jobs', 'Standing orders and alert rules', 'Branch and management dashboards', 'Daily takings, depreciation and shareholder register', 'Data upload, migration and backup tools'] },
@@ -54,7 +54,7 @@ export const IMPLEMENTATION: Item[] = [
   { icon: LifeBuoy, title: 'Go live & grow', text: 'Switch over with on-site, email, call and WhatsApp support, then add modules and branches as you grow.' },
 ];
 
-export type Feature = { id: string; eyebrow: string; title: string; text: string; points: string[]; shot: 'dashboard' | 'teller' | 'loans' | 'mobile' | 'assistant' | 'web' | 'bills' | 'reports' | 'hr'; soon?: boolean };
+export type Feature = { id: string; eyebrow: string; title: string; text: string; points: string[]; shot: 'dashboard' | 'teller' | 'loans' | 'mobile' | 'assistant' | 'web' | 'bills' | 'reports' | 'hr' };
 export const FEATURES: Feature[] = [
   { id: 'dashboard', eyebrow: 'Command centre', title: 'See the whole institution at a glance', text: 'Deposits, loan book, inflows and outflows, branch performance and recent postings, all from the same ledger your accountants use.', points: ['Operations and management dashboards', 'Branch, product and officer views', 'Transaction monitoring with AML alerts'], shot: 'dashboard' },
   { id: 'teller', eyebrow: 'Branch operations', title: 'Fast, controlled counter service', text: 'Tellers find customers in seconds, see balances and KYC limits, and post deposits, withdrawals and transfers — each confirmed with a second factor.', points: ['Tills and vault with balancing and end-of-day checks', 'Maker-checker reversals', 'Printable receipts with verification codes'], shot: 'teller' },
@@ -101,16 +101,16 @@ export const PERKS = ['Competitive salary and annual bonus', 'HMO for you and yo
 
 // Headline numbers for the home page (from the core banking website export).
 export const STATS = [
-  { value: String(LIVE_COUNT), label: 'Integrated banking modules' },
+  { value: String(MODULE_COUNT), label: 'Integrated banking modules' },
   { value: '4-eyes', label: 'Maker-checker on every sensitive action' },
   { value: '2FA', label: 'On every staff & customer transaction' },
   { value: '0', label: 'Servers for your institution to buy or run' },
 ];
 
 // Subscription plans (from the core banking website export). Monthly prices, before 7.5% VAT.
-export const PLANS: { name: string; price: string; for: string; featured?: boolean; features: string[]; soon?: string[] }[] = [
+export const PLANS: { name: string; price: string; for: string; featured?: boolean; features: string[] }[] = [
   { name: 'Base', price: '₦250,000', for: 'Unit MFBs going digital', features: ['Core banking & accounts', 'Teller, till & vault', 'GL & financial accounting', 'Regulatory reporting', 'AI support chat for customers & staff', 'Email & in-app messages, offline desk', 'Migration service, backup & video walkthrough', '10 users · 1 branch'] },
-  { name: 'Base+', price: '₦600,000', for: 'State MFBs scaling up', featured: true, features: ['Everything in Base', 'Loans, savings & investments', 'Agency banking & cards', 'Deposit products', 'AML monitoring & BI', '40 users · 5 branches'], soon: ['Payment links & invoicing', 'WhatsApp Banking'] },
-  { name: 'Enterprise', price: '₦1,200,000', for: 'National MFBs & banks', features: ['Every module', 'HR & payroll, PFI lending', 'SME marketplace & open API', 'Flexible report builder', 'Priority support', '150 users · 25 branches'], soon: ['Card service'] },
+  { name: 'Base+', price: '₦600,000', for: 'State MFBs scaling up', featured: true, features: ['Everything in Base', 'Loans, savings & investments', 'Agency banking & cards', 'Deposit products', 'AML monitoring & BI', 'Payment links & invoicing', 'WhatsApp Banking', '40 users · 5 branches'] },
+  { name: 'Enterprise', price: '₦1,200,000', for: 'National MFBs & banks', features: ['Every module', 'HR & payroll, PFI lending', 'SME marketplace & open API', 'Flexible report builder', 'Priority support', 'Card service', '150 users · 25 branches'] },
 ];
 export const PRICING_NOTE = 'Plans are quoted in naira, per month and before 7.5% VAT. Request a quote for the price that fits your institution. Quarterly billing saves 5%; annual prepayment saves about 15%. A one-off implementation fee applies.';
