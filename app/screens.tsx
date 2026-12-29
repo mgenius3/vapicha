@@ -68,8 +68,8 @@ export function PhoneShot() {
 function MobileShot() { return <div className="phone-stage"><PhoneShot/></div>; }
 
 function AssistantShot() {
- return <Frame url="AI support · preview"><div className="shot-main shot-chat">
-  <div className="shot-card shot-balance"><Row a={<><Bot size={14}/> <b>Your virtual assistant</b></>} b="Preview"/></div>
+ return <Frame url="AI support"><div className="shot-main shot-chat">
+  <div className="shot-card shot-balance"><Row a={<><Bot size={14}/> <b>Your virtual assistant</b></>} b="Online"/></div>
   <p className="bot">Hello! Ask me how to do something in internet banking.</p>
   <p className="me">How do I add a beneficiary?</p>
   <p className="bot">Open <b>Beneficiaries</b> in the menu, then add the person’s bank and account number.</p>
