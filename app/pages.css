@@ -213,7 +213,7 @@ html[data-theme=light] .timeline li::before{box-shadow:0 0 0 5px var(--night)}
    (the original layout only switched below 560px). */
 @media(max-width:1020px){
  .nav .mobile-menu{display:flex;padding:6px}
- .nav .navlinks{display:none;position:absolute;left:20px;right:20px;top:72px;border:1px solid var(--line);box-shadow:0 16px 30px #0003;padding:20px;border-radius:8px;align-items:stretch;gap:0;z-index:60}
+ .nav .navlinks{display:none;position:absolute;left:20px;right:20px;top:100%;max-height:calc(100vh - 110px);overflow-y:auto;background:var(--surface);border:1px solid var(--line);box-shadow:0 16px 30px #0006;padding:20px;border-radius:8px;align-items:stretch;gap:0;z-index:60}
  .nav .navlinks.open{display:flex;flex-direction:column}
  .nav .navlinks a{padding:12px;font-size:14px}
  .nav .theme-toggle{margin-left:auto}
