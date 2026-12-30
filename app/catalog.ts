@@ -5,7 +5,7 @@ import {
   ShieldCheck, Landmark, Users, ClipboardCheck, Wallet, HandCoins, Sunset, Bot, BadgeCheck, Building2, FileCheck2,
   PiggyBank, TrendingUp, Smartphone, Globe, MessageCircle, Link2, Receipt, Store, CreditCard, Code2, MessagesSquare,
   Languages, Radar, ScrollText, Calculator, Coins, DatabaseZap, HardDriveDownload, Network, BarChart3, Upload,
-  GitCompareArrows, WifiOff, WalletCards, Hash, Database, Newspaper, BookOpen, type LucideIcon,
+  GitCompareArrows, WifiOff, WalletCards, Hash, Database, Newspaper, BookOpen, FileSpreadsheet, Fingerprint, type LucideIcon,
 } from 'lucide-react';
 
 export type Module = { name: string; icon: LucideIcon; text: string; features: string[]; tag?: 'New' | 'Popular' };
@@ -58,7 +58,9 @@ export const CATALOG: CatalogGroup[] = [
   ] },
   { id: 'risk', label: 'Risk & compliance', blurb: 'Stay ahead of your regulators with reports generated from live data.', items: [
     { name: 'Transaction Monitoring & AML', icon: Radar, text: 'Rule-based monitoring, alerts and red flags for review.', features: ['Configurable rules', 'Alert queue', 'Suspicious transaction candidates'] },
-    { name: 'Regulatory & Statutory Reports', icon: ShieldCheck, text: 'Returns with maker-checker, plus KYC, AML, ICAD, NDIC, PEP and credit bureau reports.', features: ['Seven statutory reports as CSV', 'e-FASS schedules prepared for your review', 'Prudential ratio gauges'], tag: 'New' },
+    { name: 'Regulatory & Statutory Reports', icon: ShieldCheck, text: 'Returns with maker-checker, plus KYC, AML, ICAD, NDIC, PEP and credit bureau reports.', features: ['Seven statutory reports as CSV', 'ICAD upload file in the official layout', 'Prudential ratio gauges'] },
+    { name: 'CBN Monthly Return', icon: FileSpreadsheet, text: 'Fills the CBN’s own Excel form for microfinance banks from your ledger.', features: ['Lists what to fix before you file', 'Your changes to a figure are recorded', 'Download as Excel'], tag: 'New' },
+    { name: 'BVN & NIN Verification', icon: Fingerprint, text: 'Check a BVN or NIN and compare it with the customer’s record.', features: ['Name, date of birth and phone compared', 'Check people before they open an account', 'History of every check'], tag: 'New' },
     { name: 'Audit Trail', icon: ScrollText, text: 'Every posting, approval and setting change recorded and searchable.', features: ['Filterable history', 'CSV export'] },
   ] },
   { id: 'finance', label: 'Finance & accounting', blurb: 'The books and the bank always agree — one ledger, one truth.', items: [
